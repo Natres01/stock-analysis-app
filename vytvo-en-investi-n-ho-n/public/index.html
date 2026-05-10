@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Investiční analyzátor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Vyhledávání akcie">
+        <div>
+          <p class="eyebrow">Online hodnotový screening akcií</p>
+          <h1>Investiční analyzátor</h1>
+        </div>
+        <form class="search" id="searchForm">
+          <label for="searchInput">Ticker nebo název společnosti</label>
+          <div class="search-row">
+            <input
+              id="searchInput"
+              name="q"
+              type="search"
+              value="NOVO-B.CO"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="např. NOVO-B.CO, NVO, AAPL"
+            />
+            <button type="submit">Analyzovat</button>
+          </div>
+          <div class="suggestions" id="suggestions" hidden></div>
+        </form>
+      </section>
+
+      <section class="status" id="status" role="status">
+        Zadejte ticker nebo název firmy a spusťte analýzu.
+      </section>
+
+      <section class="summary-band" id="summaryBand" hidden>
+        <div>
+          <p class="label">Společnost</p>
+          <h2 id="companyName">-</h2>
+          <p id="companyMeta">-</p>
+        </div>
+        <div class="price-tile">
+          <span id="currentPrice">-</span>
+          <small id="priceMeta">-</small>
+        </div>
+      </section>
+
+      <section class="workspace" id="workspace" hidden>
+        <section class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Cena akcie od uvedení na trh</p>
+              <h2>Historický vývoj ceny</h2>
+            </div>
+            <div class="range-controls" aria-label="Rozsah grafu">
+              <button data-range="all" class="active" type="button">MAX</button>
+              <button data-range="10y" type="button">10R</button>
+              <button data-range="5y" type="button">5R</button>
+              <button data-range="1y" type="button">1R</button>
+            </div>
+          </div>
+          <canvas id="priceChart" width="1280" height="480" aria-label="Graf ceny akcie"></canvas>
+          <div class="chart-footnote" id="chartFootnote"></div>
+        </section>
+
+        <aside class="analysis-card">
+          <p class="label">Krátké představení</p>
+          <h2 id="introTitle">Co firma dělá</h2>
+          <p id="companyIntro"></p>
+          <a id="companyWebsite" class="text-link" target="_blank" rel="noreferrer" hidden>Web společnosti</a>
+        </aside>
+
+        <section class="metric-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label" id="metricCurrency">Hlavní finanční ukazatele</p>
+              <h2>Finanční obraz firmy</h2>
+            </div>
+          </div>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </section>
+
+        <section class="valuation-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Vnitřní hodnota</p>
+              <h2>Férová cena</h2>
+            </div>
+            <div class="score" id="valuationSignal">-</div>
+          </div>
+          <div class="valuation-grid" id="valuationGrid"></div>
+          <p class="analysis-text" id="valuationText"></p>
+        </section>
+
+        <section class="technical-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Technická analýza</p>
+              <h2>Trend, support a POC</h2>
+            </div>
+            <div class="score" id="technicalSignal">-</div>
+          </div>
+          <div class="technical-grid" id="technicalGrid"></div>
+          <p class="analysis-text" id="technicalText"></p>
+        </section>
+
+        <section class="screening-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Hodnotový screening</p>
+              <h2>Rychlý test atraktivity</h2>
+            </div>
+            <div class="score" id="score">-</div>
+          </div>
+          <div class="screening-list" id="screeningList"></div>
+        </section>
+
+        <section class="dividend-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label">Dividenda</p>
+              <h2>Výplata a historie</h2>
+            </div>
+          </div>
+          <div class="dividend-grid" id="dividendGrid"></div>
+        </section>
+
+        <section class="swot-section">
+          <div class="panel-heading">
+            <div>
+              <p class="label">SWOT analýza</p>
+              <h2>Silné a slabé stránky</h2>
+            </div>
+          </div>
+          <div class="swot-grid" id="swotGrid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js?v=4" defer></script>
+  </body>
+</html>
